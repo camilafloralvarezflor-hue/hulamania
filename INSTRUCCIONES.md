@@ -39,7 +39,34 @@ Para entrar al panel necesitás crear un **token de acceso personal** en GitHub.
 
 ---
 
-## 💲 Cómo cambiar los precios
+## 🔑 Panel de precios con contraseña (el más fácil)
+
+Para cambiar precios **sin cuenta de GitHub ni token**: solo con una contraseña.
+
+**Dirección:** `https://<tu-proyecto>.vercel.app/admin-precios/` (la dirección de Vercel del proyecto, no hulamania.com)
+
+1. Abrí la dirección y escribí la contraseña → **Entrar**
+2. Cambiá los precios (solo números, sin `$` ni puntos: `28000`)
+3. Podés sumar o quitar baños, cortes y tamaños
+4. Tocá **Guardar cambios**. En 1-2 minutos se ven en hulamania.com
+
+### Configuración (una sola vez, la hace quien administra el sitio)
+
+En **Vercel → proyecto hulamania → Settings → Environment Variables** tienen que estar:
+
+| Name | Value |
+|---|---|
+| `ADMIN_PASSWORD` | la contraseña del panel |
+| `GITHUB_TOKEN` | un token de GitHub (`github_pat_...`) con acceso solo al repo `hulamania` y permiso **Contents: Read and write** |
+
+Después de cargarlas o cambiarlas: **Deployments → el último → ⋯ → Redeploy**.
+
+- **Cambiar la contraseña:** editá `ADMIN_PASSWORD` en Vercel y hacé Redeploy.
+- **Si dice "GitHub rechazó el token":** el token venció. Creá uno nuevo y reemplazá `GITHUB_TOKEN`.
+
+---
+
+## 💲 Cómo cambiar los precios desde /admin (con token de GitHub)
 
 1. Entrá al panel: `https://hulamania.com/admin`
 2. En el menú de la izquierda hacé clic en **"Configuración del sitio"** → **"Precios"**
@@ -137,7 +164,10 @@ admin/
   config.yml   ← configuración del CMS (no tocar)
 
 data/
-  precios.json ← los precios (se editan desde el panel)
+  precios.json ← los precios (se editan desde cualquiera de los dos paneles)
+
+admin-precios/ ← panel de precios con contraseña
+api/precios.js ← lo que guarda los precios (corre en Vercel)
 ```
 
 ---

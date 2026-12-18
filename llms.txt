@@ -17,19 +17,33 @@
 - Experiencia: 10 años
 - Calificación: 4.8 ★ en Google (26 opiniones), 5.0 en Facebook
 
-## Servicios y precios (pesos argentinos, precios "desde")
+## Servicios
 
-- Baño Spa: desde $22.000. Baño hidratante, secado profesional, corte de zona higiénica, corte de uñas y despeje de almohadillas.
-- Corte Parejo: desde $29.000. Corte a máquina en todo el cuerpo + baño spa.
-- Cara Linda: desde $35.000. Cuerpo a máquina y cara a tijera + baño spa.
-- Corte Oriental: desde $45.000. Cuerpo a máquina, patas y cara a tijera + baño spa.
-- Completo a Tijera: desde $55.000, según tamaño y estado del pelaje.
+- Baño Spa: baño hidratante, secado profesional, corte de zona higiénica, corte de uñas y despeje de almohadillas.
+- Corte Parejo: corte a máquina en todo el cuerpo + baño spa.
+- Cara a tijera: cuerpo a máquina y cara a tijera + baño spa.
+- Corte Oriental / a tijera: cuerpo a máquina, patas y cara a tijera, o corte completo a tijera + baño spa.
 
-Perros chicos (hasta 8 kg): baño pelo corto desde $22.000, pelo largo desde $26.000; cortes desde $29.000, $35.000 y $45.000.
-Perros medianos (hasta 15 kg): baño pelo corto desde $35.000, pelo largo desde $40.000; cortes desde $45.000, $55.000 y $65.000.
-El precio final depende del estado del pelaje y del comportamiento de la mascota.
+## Precios (pesos argentinos)
 
-Todos los servicios incluyen limpieza de oídos, corte de uñas, despeje higiénico, limpieza de almohadillas y brushing o deslanado.
+<!-- AUTO:precios (lo genera scripts/actualizar-seo.mjs desde data/precios.json; no editar a mano) -->
+Perro chico (hasta 8 kg):
+- Baño pelo corto: desde $22.000
+- Baño pelo largo: desde $26.000
+- Corte parejo: desde $29.000
+- Corte cara a tijera: desde $35.000
+- Corte oriental / tijeras: desde $45.000
+
+Perro mediano (hasta 15 kg):
+- Baño pelo corto: desde $35.000
+- Baño pelo largo: desde $40.000
+- Corte parejo: desde $45.000
+- Corte cara a tijera: desde $55.000
+- Corte oriental / tijeras: desde $65.000
+
+Nuestros precios dependen del estado del pelaje y el comportamiento de la mascota.
+Todos los servicios incluyen: baño completo, limpieza de oídos, corte de uñas, despeje higiénico, limpieza de almohadillas, brushing o deslanado, turno personalizado.
+<!-- /AUTO:precios -->
 
 ## Qué la diferencia
 

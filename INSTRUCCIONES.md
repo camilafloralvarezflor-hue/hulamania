@@ -2,7 +2,7 @@
 
 ## ¿Qué es el panel admin?
 
-El panel de administración te permite crear, editar y eliminar posts del blog de Hulamania **sin tocar ningún archivo de código**. Todo se hace desde una interfaz visual.
+El panel de administración te permite **cambiar los precios** y crear, editar y eliminar posts del blog de Hulamania **sin tocar ningún archivo de código**. Todo se hace desde una interfaz visual.
 
 ---
 
@@ -36,6 +36,24 @@ Para entrar al panel necesitás crear un **token de acceso personal** en GitHub.
 5. ¡Listo! Ya estás dentro del panel.
 
 > **¿Se venció el token?** Si el token expira, repetí los pasos de arriba para crear uno nuevo.
+
+---
+
+## 💲 Cómo cambiar los precios
+
+1. Entrá al panel: `https://hulamania.com/admin`
+2. En el menú de la izquierda hacé clic en **"Configuración del sitio"** → **"Precios"**
+3. Vas a ver:
+   - **Aclaración:** el texto chiquito que aparece arriba de los precios
+   - **Qué incluyen todos los servicios:** la lista con tildes de cada tarjeta
+   - **Tamaños de perro:** una tarjeta por tamaño (Chico, Mediano…). Adentro de cada una están los **Baños** y los **Cortes** con su precio
+4. Cambiá los precios que necesites. Escribí **solo números**, sin `$` ni puntos: para $28.000 poné `28000`. La página agrega sola el "desde $" y los puntos
+5. Para **sumar un tamaño nuevo** (por ejemplo, Grande), tocá **"Add"** debajo de "Tamaños de perro" y completalo
+6. Tocá **"Save"** y después **"Publish"**
+
+En 1-2 minutos los precios nuevos aparecen en la página, y también se actualiza la franja de arriba ("Baños desde $…"), que toma sola el baño más barato.
+
+> Además, un proceso automático actualiza el texto que leen Google y las IA (ChatGPT, Gemini, etc.) con los precios nuevos. No tenés que hacer nada.
 
 ---
 
@@ -117,6 +135,9 @@ blog/
 admin/
   index.html   ← panel de administración (no tocar)
   config.yml   ← configuración del CMS (no tocar)
+
+data/
+  precios.json ← los precios (se editan desde el panel)
 ```
 
 ---

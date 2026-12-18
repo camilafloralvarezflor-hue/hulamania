@@ -63,3 +63,66 @@ collections:
         name: body
         widget: markdown
         hint: "El cuerpo completo del post. Usá los botones de formato."
+
+  # ── Precios (se muestran en la sección "Precios" del sitio) ──
+  - name: configuracion
+    label: "Configuración del sitio"
+    label_singular: "Configuración"
+    files:
+      - name: precios
+        label: "Precios"
+        file: data/precios.json
+        format: json
+        fields:
+          - label: "Aclaración (texto chiquito arriba de los precios)"
+            name: aclaracion
+            widget: string
+            hint: "Cuando termines de cambiar precios, tocá Save y después Publish. La página se actualiza en 1-2 minutos."
+
+          - label: "Qué incluyen todos los servicios"
+            name: incluido
+            widget: list
+            hint: "Aparece en cada tarjeta con un tilde."
+            field:
+              label: "Ítem"
+              name: item
+              widget: string
+
+          - label: "Tamaños de perro"
+            name: planes
+            widget: list
+            summary: "{{fields.tag}} ({{fields.peso}})"
+            hint: "Cada tamaño es una tarjeta de precios. Podés agregar uno nuevo (por ejemplo, Grande)."
+            fields:
+              - label: "Tamaño"
+                name: tag
+                widget: string
+                hint: "Ej: Chico, Mediano, Grande"
+              - label: "Peso"
+                name: peso
+                widget: string
+                hint: "Ej: hasta 8 kg"
+              - label: "¿Tarjeta destacada?"
+                name: destacado
+                widget: boolean
+                default: false
+                hint: "La destacada se ve en color oscuro. Conviene que haya una sola."
+              - label: "Etiqueta de la destacada"
+                name: etiquetaDestacado
+                widget: string
+                required: false
+                hint: "Ej: MÁS POPULAR. Dejalo vacío si no es la destacada."
+              - label: "Baños"
+                name: banos
+                widget: list
+                summary: "{{fields.tipo}}: ${{fields.precio}}"
+                fields:
+                  - { label: "Tipo de baño", name: tipo, widget: string, hint: "Ej: Pelo corto" }
+                  - { label: "Precio desde (solo números, sin $ ni puntos)", name: precio, widget: number, value_type: int, min: 0 }
+              - label: "Cortes"
+                name: cortes
+                widget: list
+                summary: "{{fields.tipo}}: ${{fields.precio}}"
+                fields:
+                  - { label: "Tipo de corte", name: tipo, widget: string, hint: "Ej: Parejo" }
+                  - { label: "Precio desde (solo números, sin $ ni puntos)", name: precio, widget: number, value_type: int, min: 0 }

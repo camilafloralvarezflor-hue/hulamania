@@ -1,0 +1,74 @@
+{
+  "aclaracion": "Nuestros precios dependen del estado del pelaje y el comportamiento de la mascota",
+  "incluido": [
+    "Baño completo",
+    "Limpieza de oídos",
+    "Corte de uñas",
+    "Despeje Higiénico",
+    "Limpieza de almohadillas",
+    "Brushing o Deslanado",
+    "Turno Personalizado"
+  ],
+  "planes": [
+    {
+      "tag": "Chico",
+      "peso": "hasta 8 kg",
+      "destacado": false,
+      "etiquetaDestacado": "",
+      "banos": [
+        {
+          "tipo": "Pelo corto",
+          "precio": 22000
+        },
+        {
+          "tipo": "Pelo largo",
+          "precio": 26000
+        }
+      ],
+      "cortes": [
+        {
+          "tipo": "Parejo",
+          "precio": 29000
+        },
+        {
+          "tipo": "Cara a tijera",
+          "precio": 35000
+        },
+        {
+          "tipo": "Oriental / tijeras",
+          "precio": 45000
+        }
+      ]
+    },
+    {
+      "tag": "Mediano",
+      "peso": "hasta 15 kg",
+      "destacado": true,
+      "etiquetaDestacado": "MÁS POPULAR",
+      "banos": [
+        {
+          "tipo": "Pelo corto",
+          "precio": 35000
+        },
+        {
+          "tipo": "Pelo largo",
+          "precio": 40000
+        }
+      ],
+      "cortes": [
+        {
+          "tipo": "Parejo",
+          "precio": 45000
+        },
+        {
+          "tipo": "Cara a tijera",
+          "precio": 55000
+        },
+        {
+          "tipo": "Oriental / tijeras",
+          "precio": 65000
+        }
+      ]
+    }
+  ]
+}

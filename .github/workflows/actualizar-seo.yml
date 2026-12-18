@@ -1,0 +1,49 @@
+# Cuando se cambian los precios desde el panel (/admin), regenera el texto
+# que leen Google y las IA (index.html y llms.txt) y lo commitea.
+name: Actualizar precios para buscadores e IA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/precios.json
+      - scripts/actualizar-seo.mjs
+  pull_request:
+    paths:
+      - data/precios.json
+      - scripts/actualizar-seo.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-seo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verificar (pull request)
+        if: github.event_name == 'pull_request'
+        run: node scripts/actualizar-seo.mjs --check
+
+      - name: Regenerar y commitear (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          node scripts/actualizar-seo.mjs
+          if git diff --quiet; then
+            echo "Nada que actualizar"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add index.html llms.txt
+          git commit -m "Actualizar precios en el texto para buscadores e IA"
+          git push

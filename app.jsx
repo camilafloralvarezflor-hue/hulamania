@@ -497,6 +497,7 @@ function Process() {
 
 /* ---------- Pricing ---------- */
 const COLORS_PLANES = ['from-petal to-rose', 'from-rose to-hotpink'];
+const formatoPrecio = (n) => `desde $${Number(n).toLocaleString('es-AR')}`;
 
 function PriceRow({ label, value, featured }) {
   return (
@@ -508,14 +509,14 @@ function PriceRow({ label, value, featured }) {
 }
 
 function Pricing({ onPick }) {
-  const planes = C.precios.planes;
-  const incluido = C.precios.incluido;
+  const planes = C.precios.planes || [];
+  const incluido = C.precios.incluido || [];
 
   return (
     <section id="precios" className="relative py-24 md:py-32 bg-cream">
       <div className="relative max-w-7xl mx-auto px-5">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <Reveal><Eyebrow>{C.precios.eyebrow}</Eyebrow></Reveal>
+          <Reveal><Eyebrow>{C.precios.aclaracion}</Eyebrow></Reveal>
           <Reveal delay={0.1}>
             <h2 className="font-display font-semibold text-plum text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.02] mt-3">
               {C.precios.titulo.split('\n').map((l, i) => <span key={i}>{l}{i === 0 && <br />}</span>)}
@@ -523,7 +524,10 @@ function Pricing({ onPick }) {
           </Reveal>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5 md:gap-6 max-w-3xl mx-auto">
+        {planes.length === 0 &&
+          <p className="text-center text-plum/70 text-lg">Consultanos los precios por WhatsApp al 297 443 7593.</p>
+        }
+        <div className={`grid gap-5 md:gap-6 mx-auto ${planes.length >= 3 ? 'md:grid-cols-3 max-w-5xl' : 'md:grid-cols-2 max-w-3xl'}`}>
           {planes.map((p, i) =>
           <Reveal key={p.tag} delay={i * 0.08}>
             <motion.div
@@ -538,7 +542,7 @@ function Pricing({ onPick }) {
 
               {/* Header: ícono + nombre + peso */}
               <div className="flex items-center gap-3">
-                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${COLORS_PLANES[i]} flex items-center justify-center`}>
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${COLORS_PLANES[i % COLORS_PLANES.length]} flex items-center justify-center`}>
                   <Paw className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -551,7 +555,7 @@ function Pricing({ onPick }) {
               <div className="mt-6">
                 <div className={`text-xs font-display font-semibold tracking-widest uppercase mb-2 ${p.destacado ? 'text-petal/70' : 'text-hotpink/80'}`}>🛁 Baños</div>
                 <div className={`rounded-xl px-4 py-1 divide-y ${p.destacado ? 'bg-white/8 divide-white/10' : 'bg-cream divide-petal/20'}`}>
-                  {p.banos.map(b => <PriceRow key={b.tipo} label={b.tipo} value={b.precio} featured={p.destacado} />)}
+                  {p.banos.map(b => <PriceRow key={b.tipo} label={b.tipo} value={formatoPrecio(b.precio)} featured={p.destacado} />)}
                 </div>
               </div>
 
@@ -559,7 +563,7 @@ function Pricing({ onPick }) {
               <div className="mt-4">
                 <div className={`text-xs font-display font-semibold tracking-widest uppercase mb-2 ${p.destacado ? 'text-petal/70' : 'text-hotpink/80'}`}>✂️ Cortes</div>
                 <div className={`rounded-xl px-4 py-1 divide-y ${p.destacado ? 'bg-white/8 divide-white/10' : 'bg-cream divide-petal/20'}`}>
-                  {p.cortes.map(c => <PriceRow key={c.tipo} label={c.tipo} value={c.precio} featured={p.destacado} />)}
+                  {p.cortes.map(c => <PriceRow key={c.tipo} label={c.tipo} value={formatoPrecio(c.precio)} featured={p.destacado} />)}
                 </div>
               </div>
 
@@ -936,5 +940,21 @@ function App() {
 
 }
 
+/* Los precios se cargan desde data/precios.json (lo edita el panel /admin) */
+function aplicarPrecios(datos) {
+  C.precios = { ...C.precios, ...datos };
+  const banos = (datos.planes || []).flatMap((p) => p.banos || []).map((b) => Number(b.precio)).filter((n) => n > 0);
+  const desde = banos.length ? `$${Math.min(...banos).toLocaleString('es-AR')}` : null;
+  C.promo = C.promo
+    .map((t) => (t.includes('{precioBanoDesde}') ? (desde ? t.replace('{precioBanoDesde}', desde) : null) : t))
+    .filter(Boolean);
+}
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
+fetch('data/precios.json', { cache: 'no-cache' })
+  .then((r) => (r.ok ? r.json() : null))
+  .catch(() => null)
+  .then((datos) => {
+    aplicarPrecios(datos || {});
+    root.render(<App />);
+  });

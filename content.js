@@ -7,7 +7,7 @@ const CONTENT = {
 
   /* ── BARRA DE PROMOCIONES (la que se mueve arriba del todo) ── */
   promo: [
-    'Baños desde $22.000',
+    'Baños desde {precioBanoDesde}',   // se completa solo con el baño más barato del panel de precios
     'Priorizamos el bienestar, no la velocidad',
     'Ubicados en zona norte Comodoro Rivadavia',
     'Servicios personalizados para cada peludo',
@@ -42,20 +42,6 @@ const CONTENT = {
   confianza: {
     titulo: 'Confían en nosotras',
     items: ['Vet-aprobado', 'Productos de Calidad', 'Cero jaulas', 'Turnos personalizados', 'Sin bozales', 'Adaptamos a cada peludo'],
-  },
-
-  /* ── SERVICIOS ── */
-  servicios: {
-    eyebrow: 'Servicios',
-    titulo: 'Mimos a la medida\nde cada hocico.',
-    subtitulo: 'Desde el primer baño del cachorro hasta el spa completo del peludo senior. Cada servicio está pensado para que la cita sea un mimo, no un trámite.',
-    lista: [
-      { nombre: 'Baño Spa',    descripcion: 'Baño Hidratante, secado profesional, corte zona Higenica, corte de uñas y despeje de almohadillas.',        precio: 'desde $22.000', icono: '🛁' },
-      { nombre: 'Corte Parejo',    descripcion: 'Máquina parejo en todo el cuerpo + baño spa.',     precio: 'desde $29.000', icono: '✂️' },
-      { nombre: 'Cara Linda',      descripcion: 'Cuerpo cortado a maquina y carita hecha a tijera + baño spa.',              precio: 'desde $35.000', icono: '💆' },
-      { nombre: 'Corte Oriental',   descripcion: 'Corte cuerpo a maquina, patas y cara a tijera + baño spa.',             precio: 'desde $45.000', icono: '🐾' },
-      { nombre: 'Completo a Tijera',  descripcion: 'Servicio completo con corte a tijera y baño spa.',        precio: 'Depende del tamaño y estado del pelaje desde $55.000', icono: '🎀' },
-    ],
   },
 
   /* ── NOSOTRAS ── */
@@ -108,50 +94,12 @@ const CONTENT = {
     ],
   },
 
-  /* ── PRECIOS ── */
+  /* ── PRECIOS ──
+     Los precios, los tamaños y "qué incluye" se editan desde el panel
+     (hulamania.com/admin → Configuración del sitio → Precios),
+     que guarda todo en data/precios.json.                          */
   precios: {
-    eyebrow: 'Nuestros precios dependen del estado del pelaje y el comportamiento de la mascota',
     titulo: 'Precios.\n Hulamania.',
-    incluido: [
-      'Baño completo',
-      'Limpieza de oídos',
-      'Corte de uñas',
-      'Despeje Higiénico',
-      'Limpieza de almohadillas',
-      'Brushing o Deslanado',
-      'Turno Personalizado',
-    ],
-    planes: [
-      {
-        tag: 'Chico',
-        peso: 'hasta 8 kg',
-        destacado: false,
-        banos: [
-          { tipo: 'Pelo corto', precio: 'desde $22.000' },
-          { tipo: 'Pelo largo', precio: 'desde $26.000' },
-        ],
-        cortes: [
-          { tipo: 'Parejo', precio: 'desde $29.000' },
-          { tipo: 'Cara a tijera', precio: 'desde $35.000' },
-          { tipo: 'Oriental / tijeras', precio: 'desde $45.000' },
-        ],
-      },
-      {
-        tag: 'Mediano',
-        peso: 'hasta 15 kg',
-        destacado: true,                  // ← el plan resaltado
-        etiquetaDestacado: 'MÁS POPULAR',
-        banos: [
-          { tipo: 'Pelo corto', precio: 'desde $35.000' },
-          { tipo: 'Pelo largo', precio: 'desde $40.000' },
-        ],
-        cortes: [
-          { tipo: 'Parejo', precio: 'desde $45.000' },
-          { tipo: 'Cara a tijera', precio: 'desde $55.000' },
-          { tipo: 'Oriental / tijeras', precio: 'desde $65.000' },
-        ],
-      },
-    ],
   },
 
   /* ── RESEÑAS ── */
@@ -202,66 +150,6 @@ const CONTENT = {
     telefono: '297 · 443 · 7593',
     whatsapp: 'WhatsApp 2974437593',
     derechos: '© 2026 Hulamania · Hecho con ♥ y mucho champú.',
-  },
-
-  /* ══════════════════════════════════════════════════════════════
-     AGENDA — El dueño configura toda la disponibilidad aquí.
-     ══════════════════════════════════════════════════════════════ */
-  agenda: {
-
-    /* ── Días de la semana habilitados ─────────────────────────
-       Cambiar false ↔ true para abrir o cerrar cada día.       */
-    diasSemana: {
-      lunes:     true,
-      martes:    true,
-      miercoles: true,
-      jueves:    true,
-      viernes:   true,
-      sabado:    false,   // ← cambiar a true para abrir sábados
-      domingo:   false,
-    },
-
-    /* ── Horarios disponibles ───────────────────────────────────
-       Agregar o borrar horarios según necesites.               */
-    horarios: [
-      '11:00',
-      '14:00',
-      '15:00',
-      '16:00',
-      '17:00',
-    ],
-
-    /* ── Fechas bloqueadas (feriados, vacaciones, etc.) ────────
-       Formato: 'YYYY-MM-DD'  ej: '2026-05-25'                  */
-    fechasBloqueadas: [
-      // '2026-06-20',   // ejemplo: feriado nacional
-      // '2026-07-01',   // ejemplo: vacaciones
-    ],
-
-    /* ── Días mínimos de anticipación para reservar ────────────
-       1 = se puede reservar desde mañana                       */
-    anticipacion: 1,
-
-    /* ── Mensaje de confirmación por WhatsApp ──────────────────
-       {nombre}, {mascota}, {fecha}, {hora}, {servicio} se
-       reemplazan automáticamente.                              */
-    mensajeWhatsApp: 'Hola Hulamania! Quiero reservar un turno:\n\n Mi nombre: {nombre}\n Mi peludo: {mascota}',
-  },
-
-  /* ── MODAL DE RESERVA ── */
-  reserva: {
-    titulo: 'Reservar turno',
-    preguntaMascota: '¿Cómo se llama tu peludo?',
-    placeholderMascota: 'Coco, Luna, Bigotes…',
-    preguntaNombre: '¿Y tu nombre?',
-    placeholderNombre: 'Tu nombre',
-    elegirTamano: 'Elige el tamaño',
-    elegirServicio: 'Servicio',
-    confirmacion: '¡Reserva lista!',
-    botonSiguiente: 'Siguiente',
-    botonConfirmar: 'Confirmar',
-    botonListo: 'Enviar por WhatsApp ✨',
-    botonAtras: '← Atrás',
   },
 
   /* ── TARJETAS FLOTANTES DEL HERO ── */

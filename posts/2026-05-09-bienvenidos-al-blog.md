@@ -26,6 +26,6 @@ Cada sesión la adaptamos al carácter y las necesidades de cada perro. Desde el
 
 Si querés darle a tu peludo su día de spa, escribinos por WhatsApp y te damos turno al instante.
 
-**Lun – Vier · 11:00 – 19:00 · Zona Norte, Comodoro Rivadavia**
+**Lun – Vier · 11:00 – 19:00 · San Lorenzo 2430, Zona Norte, Comodoro Rivadavia**
 
 ¡Gracias por ser parte de la familia Hulamania! 🌸

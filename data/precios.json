@@ -18,25 +18,25 @@
       "banos": [
         {
           "tipo": "Pelo corto",
-          "precio": 22000
+          "precio": 26000
         },
         {
           "tipo": "Pelo largo",
-          "precio": 26000
+          "precio": 29000
         }
       ],
       "cortes": [
         {
           "tipo": "Parejo",
-          "precio": 29000
-        },
-        {
-          "tipo": "Cara a tijera",
           "precio": 35000
         },
         {
+          "tipo": "Cara a tijera",
+          "precio": 43000
+        },
+        {
           "tipo": "Oriental / tijeras",
-          "precio": 45000
+          "precio": 55000
         }
       ]
     },
@@ -48,25 +48,25 @@
       "banos": [
         {
           "tipo": "Pelo corto",
-          "precio": 35000
+          "precio": 40000
         },
         {
           "tipo": "Pelo largo",
-          "precio": 40000
+          "precio": 60000
         }
       ],
       "cortes": [
         {
           "tipo": "Parejo",
-          "precio": 45000
-        },
-        {
-          "tipo": "Cara a tijera",
           "precio": 55000
         },
         {
-          "tipo": "Oriental / tijeras",
+          "tipo": "Cara a tijera",
           "precio": 65000
+        },
+        {
+          "tipo": "Oriental / tijeras",
+          "precio": 75000
         }
       ]
     }

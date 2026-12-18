@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Hulamania · Panel de precios</title>
+<link rel="icon" type="image/png" href="/uploads/logo.png" />
+<style>
+  :root { --cream:#FFF6F4; --blush:#FFE6EC; --petal:#FFC9D9; --rose:#FF8AB3; --hot:#E8528D; --plum:#7A2D54; --ink:#3A1F2B; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Nunito, system-ui, -apple-system, sans-serif; background:var(--cream); color:var(--ink); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 120px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom: 20px; }
+  header img { width:44px; height:44px; border-radius:12px; object-fit:cover; }
+  h1 { font-size: 1.4rem; margin:0; color:var(--plum); }
+  h2 { font-size: 1.1rem; color:var(--plum); margin: 0 0 12px; }
+  .card { background:#fff; border:1px solid var(--petal); border-radius:20px; padding:18px; margin-bottom:16px; box-shadow:0 12px 30px -18px rgba(122,45,84,.35); }
+  label { display:block; font-size:.85rem; font-weight:700; color:var(--plum); margin: 10px 0 4px; }
+  input[type=text], input[type=password], input[type=number], textarea {
+    width:100%; padding:11px 12px; border:1.5px solid var(--petal); border-radius:12px; font:inherit; font-size:16px; background:var(--cream); color:var(--ink);
+  }
+  input:focus, textarea:focus { outline:none; border-color:var(--hot); background:#fff; }
+  textarea { min-height: 150px; resize: vertical; }
+  .hint { font-size:.8rem; color:#8a6474; margin-top:4px; }
+  .fila { display:grid; grid-template-columns: 1fr 130px 40px; gap:8px; margin-bottom:8px; align-items:center; }
+  .fila input[type=number] { text-align:right; }
+  .sub { font-size:.8rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--hot); margin:16px 0 8px; }
+  button { font:inherit; cursor:pointer; border:0; border-radius:999px; }
+  .btn { background:var(--plum); color:#fff; padding:12px 20px; font-weight:800; }
+  .btn:hover { background:var(--ink); }
+  .btn-rosa { background:var(--hot); }
+  .btn-rosa:hover { background:var(--plum); }
+  .btn-claro { background:var(--blush); color:var(--plum); padding:8px 14px; font-weight:700; font-size:.9rem; }
+  .x { background:var(--blush); color:var(--plum); width:40px; height:40px; font-size:1.1rem; }
+  .x:hover { background:var(--petal); }
+  .check { display:flex; gap:8px; align-items:center; margin-top:12px; font-weight:700; color:var(--plum); }
+  .check input { width:20px; height:20px; }
+  .tamano-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .barra { position:fixed; left:0; right:0; bottom:0; background:rgba(255,246,244,.96); border-top:1px solid var(--petal); padding:12px 16px; }
+  .barra .in { max-width:720px; margin:0 auto; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+  .msg { font-weight:700; font-size:.95rem; }
+  .ok { color:#2f7a4a; } .err { color:#b3261e; }
+  .oculto { display:none !important; }
+  .aviso { background:var(--blush); border-radius:14px; padding:14px; color:var(--plum); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/uploads/logo.png" alt="" />
+    <div>
+      <h1>Panel de precios</h1>
+      <div class="hint">Hulamania · Peluquería Canina</div>
+    </div>
+  </header>
+
+  <!-- Paso 1: contraseña -->
+  <form id="login" class="card">
+    <h2>Entrar</h2>
+    <label for="pass">Contraseña</label>
+    <input id="pass" type="password" autocomplete="current-password" required />
+    <div style="margin-top:14px"><button class="btn" type="submit">Entrar</button></div>
+    <p id="login-msg" class="msg err"></p>
+  </form>
+
+  <!-- Paso 2: editar -->
+  <div id="editor" class="oculto">
+    <div class="card">
+      <h2>Texto general</h2>
+      <label for="aclaracion">Aclaración (texto chiquito arriba de los precios)</label>
+      <input id="aclaracion" type="text" maxlength="200" />
+      <label for="incluido">Qué incluyen todos los servicios</label>
+      <textarea id="incluido"></textarea>
+      <div class="hint">Un ítem por renglón.</div>
+    </div>
+
+    <div id="tamanos"></div>
+    <button id="agregar-tamano" class="btn-claro" type="button">+ Agregar tamaño (por ejemplo, Grande)</button>
+  </div>
+</div>
+
+<div id="barra" class="barra oculto">
+  <div class="in">
+    <span id="msg" class="msg"></span>
+    <button id="guardar" class="btn btn-rosa" type="button">Guardar cambios</button>
+  </div>
+</div>
+
+<template id="tpl-tamano">
+  <div class="card tamano">
+    <div class="tamano-head">
+      <h2 class="titulo">Tamaño</h2>
+      <button class="btn-claro quitar-tamano" type="button">Quitar tamaño</button>
+    </div>
+    <label>Tamaño</label>
+    <input class="tag" type="text" maxlength="30" placeholder="Chico, Mediano, Grande…" />
+    <label>Peso</label>
+    <input class="peso" type="text" maxlength="40" placeholder="hasta 8 kg" />
+    <label class="check"><input class="destacado" type="checkbox" /> Tarjeta destacada (se ve en color oscuro)</label>
+    <div class="etiqueta-box">
+      <label>Etiqueta de la destacada</label>
+      <input class="etiqueta" type="text" maxlength="30" placeholder="MÁS POPULAR" />
+    </div>
+    <div class="sub">🛁 Baños</div>
+    <div class="banos"></div>
+    <button class="btn-claro agregar-bano" type="button">+ Agregar baño</button>
+    <div class="sub">✂️ Cortes</div>
+    <div class="cortes"></div>
+    <button class="btn-claro agregar-corte" type="button">+ Agregar corte</button>
+  </div>
+</template>
+
+<script>
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const API = '/api/precios';
+  let password = '';
+  let sha = null;
+  let cambios = false;
+
+  function mensaje(texto, tipo) {
+    const m = $('#msg');
+    m.textContent = texto;
+    m.className = 'msg ' + (tipo || '');
+  }
+
+  function fila(contenedor, datos, placeholder) {
+    const div = document.createElement('div');
+    div.className = 'fila';
+    div.innerHTML =
+      '<input class="tipo" type="text" maxlength="40" />' +
+      '<input class="precio" type="number" min="0" step="500" inputmode="numeric" />' +
+      '<button class="x" type="button" title="Quitar" aria-label="Quitar">×</button>';
+    $('.tipo', div).value = (datos && datos.tipo) || '';
+    $('.tipo', div).placeholder = placeholder;
+    $('.precio', div).value = datos && datos.precio != null ? datos.precio : '';
+    $('.precio', div).placeholder = '28000';
+    $('.x', div).onclick = () => { div.remove(); marcar(); };
+    contenedor.appendChild(div);
+  }
+
+  function tamano(datos) {
+    const el = $('#tpl-tamano').content.firstElementChild.cloneNode(true);
+    $('.tag', el).value = datos.tag || '';
+    $('.peso', el).value = datos.peso || '';
+    $('.destacado', el).checked = !!datos.destacado;
+    $('.etiqueta', el).value = datos.etiquetaDestacado || '';
+    const titulo = () => { $('.titulo', el).textContent = $('.tag', el).value || 'Tamaño nuevo'; };
+    const etiqueta = () => $('.etiqueta-box', el).classList.toggle('oculto', !$('.destacado', el).checked);
+    $('.tag', el).addEventListener('input', titulo);
+    $('.destacado', el).addEventListener('change', etiqueta);
+    titulo(); etiqueta();
+    (datos.banos || []).forEach((b) => fila($('.banos', el), b, 'Pelo corto'));
+    (datos.cortes || []).forEach((c) => fila($('.cortes', el), c, 'Parejo'));
+    $('.agregar-bano', el).onclick = () => { fila($('.banos', el), null, 'Pelo corto'); marcar(); };
+    $('.agregar-corte', el).onclick = () => { fila($('.cortes', el), null, 'Parejo'); marcar(); };
+    $('.quitar-tamano', el).onclick = () => {
+      if (confirm('¿Quitar el tamaño "' + ($('.tag', el).value || 'nuevo') + '" con todos sus precios?')) { el.remove(); marcar(); }
+    };
+    $('#tamanos').appendChild(el);
+  }
+
+  function cargar(p) {
+    $('#aclaracion').value = p.aclaracion || '';
+    $('#incluido').value = (p.incluido || []).join('\n');
+    $('#tamanos').innerHTML = '';
+    (p.planes || []).forEach(tamano);
+  }
+
+  function leer() {
+    const filas = (cont) => [...cont.querySelectorAll('.fila')]
+      .map((f) => ({ tipo: $('.tipo', f).value.trim(), precio: $('.precio', f).value.replace(/\D/g, '') }))
+      .filter((x) => x.tipo || x.precio)
+      .map((x) => {
+        if (!x.tipo) throw new Error('Hay un precio sin nombre (por ejemplo, "Pelo corto").');
+        if (x.precio === '') throw new Error('Falta el precio de "' + x.tipo + '".');
+        return { tipo: x.tipo, precio: Number(x.precio) };
+      });
+    return {
+      aclaracion: $('#aclaracion').value.trim(),
+      incluido: $('#incluido').value.split('\n').map((s) => s.trim()).filter(Boolean),
+      planes: [...document.querySelectorAll('.tamano')].map((el) => {
+        const tag = $('.tag', el).value.trim();
+        if (!tag) throw new Error('Hay un tamaño sin nombre.');
+        const destacado = $('.destacado', el).checked;
+        return {
+          tag,
+          peso: $('.peso', el).value.trim(),
+          destacado,
+          etiquetaDestacado: destacado ? $('.etiqueta', el).value.trim() : '',
+          banos: filas($('.banos', el)),
+          cortes: filas($('.cortes', el)),
+        };
+      }),
+    };
+  }
+
+  function marcar() { cambios = true; mensaje('Hay cambios sin guardar', ''); }
+
+  async function api(metodo, cuerpo) {
+    const r = await fetch(API, {
+      method: metodo,
+      headers: cuerpo ? { 'Content-Type': 'application/json' } : {},
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+    });
+    let j = {};
+    try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(j.error || 'No se pudo conectar (' + r.status + ')');
+    return j;
+  }
+
+  $('#login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const lm = $('#login-msg');
+    lm.textContent = 'Verificando…'; lm.className = 'msg';
+    try {
+      const intento = $('#pass').value;
+      await api('POST', { password: intento });
+      password = intento;
+      const datos = await api('GET');
+      sha = datos.sha;
+      cargar(datos.precios);
+      $('#login').classList.add('oculto');
+      $('#editor').classList.remove('oculto');
+      $('#barra').classList.remove('oculto');
+      mensaje('Cambiá lo que necesites y tocá Guardar.', '');
+    } catch (err) {
+      lm.textContent = err.message; lm.className = 'msg err';
+    }
+  });
+
+  $('#editor').addEventListener('input', marcar);
+  $('#agregar-tamano').onclick = () => { tamano({ banos: [{}], cortes: [{}] }); marcar(); };
+
+  $('#guardar').onclick = async () => {
+    let precios;
+    try { precios = leer(); } catch (err) { return mensaje(err.message, 'err'); }
+    if (!precios.planes.length) return mensaje('Tiene que quedar al menos un tamaño.', 'err');
+    const boton = $('#guardar');
+    boton.disabled = true; mensaje('Guardando…', '');
+    try {
+      const r = await api('POST', { password, precios, sha });
+      sha = r.sha || sha;
+      cambios = false;
+      mensaje('¡Listo! La página se actualiza en 1-2 minutos.', 'ok');
+    } catch (err) {
+      mensaje(err.message, 'err');
+    } finally {
+      boton.disabled = false;
+    }
+  };
+
+  window.addEventListener('beforeunload', (e) => { if (cambios) { e.preventDefault(); e.returnValue = ''; } });
+
+  // En hulamania.com (GitHub Pages) no hay servidor para guardar: avisar
+  if (!/vercel\.app$|localhost|127\.0\.0\.1/.test(location.hostname)) {
+    fetch(API, { method: 'GET' }).then((r) => {
+      if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw 0;
+    }).catch(() => {
+      $('#login').innerHTML = '<div class="aviso"><strong>Este panel se abre desde la dirección de Vercel.</strong><br />' +
+        'Abrí la dirección <em>.vercel.app</em> de Hulamania y agregale <code>/admin-precios/</code> al final.</div>';
+    });
+  }
+})();
+</script>
+</body>
+</html>

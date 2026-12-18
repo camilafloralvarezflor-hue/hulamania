@@ -28,18 +28,18 @@
 
 <!-- AUTO:precios (lo genera scripts/actualizar-seo.mjs desde data/precios.json; no editar a mano) -->
 Perro chico (hasta 8 kg):
-- Baño pelo corto: desde $22.000
-- Baño pelo largo: desde $26.000
-- Corte parejo: desde $29.000
-- Corte cara a tijera: desde $35.000
-- Corte oriental / tijeras: desde $45.000
+- Baño pelo corto: desde $26.000
+- Baño pelo largo: desde $29.000
+- Corte parejo: desde $35.000
+- Corte cara a tijera: desde $43.000
+- Corte oriental / tijeras: desde $55.000
 
 Perro mediano (hasta 15 kg):
-- Baño pelo corto: desde $35.000
-- Baño pelo largo: desde $40.000
-- Corte parejo: desde $45.000
-- Corte cara a tijera: desde $55.000
-- Corte oriental / tijeras: desde $65.000
+- Baño pelo corto: desde $40.000
+- Baño pelo largo: desde $60.000
+- Corte parejo: desde $55.000
+- Corte cara a tijera: desde $65.000
+- Corte oriental / tijeras: desde $75.000
 
 Nuestros precios dependen del estado del pelaje y el comportamiento de la mascota.
 Todos los servicios incluyen: baño completo, limpieza de oídos, corte de uñas, despeje higiénico, limpieza de almohadillas, brushing o deslanado, turno personalizado.

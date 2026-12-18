@@ -194,7 +194,7 @@ const CONTENT = {
   /* ── PIE DE PÁGINA (FOOTER) ── */
   footer: {
     descripcion: 'Peluquería canina de barrio, hecha con Amor, productos profesionales y mucho cuidado. Cada peludo merece su día de spa.',
-    direccion: 'Zona Norte, Comodoro Rivadavia, Chubut',
+    direccion: 'San Lorenzo 2430\nZona Norte, Comodoro Rivadavia, Chubut',
     horario: 'Lun – Vier · 11:00 – 19:00\nSabado y Domingo · cerrado',
     instagram: 'https://www.instagram.com/hula_mania/',
     tiktok: 'https://www.tiktok.com/@hula_mania',
@@ -224,8 +224,6 @@ const CONTENT = {
     /* ── Horarios disponibles ───────────────────────────────────
        Agregar o borrar horarios según necesites.               */
     horarios: [
-      '09:00',
-      '10:00',
       '11:00',
       '14:00',
       '15:00',

@@ -186,7 +186,7 @@ const CONTENT = {
     subtitulo: 'Escribinos por WhatsApp y te damos turno al instante.',
     botonPrincipal: 'Pedir turno por WhatsApp ✨',
     botonTelefono: 'Llamar 297 · 443 · 7593',
-    telefono: 'tel:+2974437593',
+    telefono: 'tel:+542974437593',
     /* Mensaje que se pre-completa en WhatsApp al tocar "Reservar" */
     mensajeWhatsApp: 'Hola Hulamania! Quiero pedir un turno para mi peludo. ¿Qué fechas tienen disponibles?',
   },
